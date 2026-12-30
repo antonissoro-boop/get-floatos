@@ -1,0 +1,126 @@
+FloatOS without Android
+=======================
+
+READ THIS FIRST
+  - NONE of these tablet files has ever been started, not even on a pretend tablet. What was tested is the same
+    FloatOS in a pretend tablet with a PC chip. The files for real tablets were only built.
+  - Installing ERASES the tablet: photos, apps, accounts, everything. Copy what you need first.
+  - It can go wrong, and then the tablet may not start again until it is repaired. Use an old one you can lose.
+  - Use only the file made for your exact model. The model number is in Settings > About tablet.
+  - The status notes come from the Nura project's wiki (formerly postmarketOS). Open your model's page there
+    before you start: https://wiki.nura.eco (search for the short name, such as xiaomi-nabu).
+  - If it ever asks: the user name is "float" and the password is "floatos".
+  - iPads cannot run this. For tablets not listed, use the FloatOS app for Android instead.
+
+
+DOWNLOADS AND UPDATES
+  Files: https://antonissoro-boop.github.io/get-floatos/
+  You install FloatOS once. Later versions install from Settings > Updates.
+
+
+WHICH TABLETS
+
+Best choices: most things work, and there is a clear way to install
+  Xiaomi Pad 5               FloatOS-xiaomi-nabu           Chromium   no camera; battery and sound partly
+  Xiaomi Pad 5 Pro           FloatOS-xiaomi-elish--...     Chromium   no camera; battery and sound partly; two kinds of screen
+  Xiaomi Mi Pad 4            FloatOS-xiaomi-clover--...    Chromium   no camera; Wi-Fi and sound partly; can be tried from an SD card
+  "Kukui" Chromebook tablets FloatOS-google-kukui          Chromium   starts from a USB stick or SD card
+
+Works, but needs extra parts that are not in these files
+  Xiaomi Pad 6               FloatOS-xiaomi-pipa--...      Chromium   needs U-Boot, which you must build yourself
+  PineTab 2                  FloatOS-pine64-pinetab2--...  Chromium   needs U-Boot first, or the tablet will not start
+  Microsoft Surface RT       FloatOS-microsoft-surface-rt  Firefox    needs a "jailbreak", then starts from USB
+  Xiaomi Mi Pad (first)      FloatOS-xiaomi-mocha          Firefox    needs U-Boot; no sound
+  Google Nexus 10            FloatOS-google-manta          Firefox    needs U-Boot
+  Samsung Tab Pro 10.1       FloatOS-samsung-n2awifi       Firefox    needs U-Boot; no sound
+  Samsung Note 10.1 2014     FloatOS-samsung-n1awifi       Firefox    needs U-Boot; no sound
+  Samsung Note Pro 12.2      FloatOS-samsung-v1awifi       Firefox    needs U-Boot; no sound
+
+Old Samsung tablets: installed with the program Heimdall
+  Galaxy Tab 3 8.0           FloatOS-samsung-lt01--...     Firefox    screen partly; no camera
+  Galaxy Note 8.0            FloatOS-samsung-kona          Firefox    no sound
+  Galaxy Note 10.1           FloatOS-samsung-p4note        Firefox    Wi-Fi and sound partly
+  Galaxy Tab 2 7.0           FloatOS-samsung-espresso7     Firefox    no sound, very slow; Wi-Fi can stop after a restart
+  Galaxy Tab 2 10.1          FloatOS-samsung-espresso10    Firefox    the same
+
+Do not use these for now
+  Google Nexus 7 (2013)      the wiki says screen, touch and Wi-Fi do not work
+  Galaxy Tab S 8.4 LTE       the screen does not work
+  Galaxy Tab S 10.5          the battery does not work and touch works only partly
+  Galaxy Note 10.1 2014 LTE  the screen is not known to work
+  Galaxy Tab 4 8.0           screen, touch and Wi-Fi work only partly, and it does not charge
+  Amazon Fire 7 (2015)       has to be hacked first, and needs another kind of file than this one
+  Xiaomi Pad 6S Pro 12.4     the wiki warns that a mistake can lock it, and the repair is usually paid
+
+
+MODELS WITH MORE THAN ONE FILE
+  Tab 3 8.0    --wifi = SM-T310    --3g = SM-T311    --lte = SM-T315
+  Mi Pad 4     --clover = Wi-Fi only    --cloverlte = LTE, 8 inch    --cloverplus = Mi Pad 4 Plus, 10 inch
+  Pad 5 Pro    --boe or --csot       the maker of the screen. The wiki page shows how to find out.
+  Pad 6        --csot or --tianma    the same
+  PineTab 2    --v2 = version 2.0    --v0 = version 0.1
+
+
+XIAOMI PAD 5
+  You need a computer with "fastboot" (Google's Android platform tools) and a USB cable.
+  1. Unlock the tablet with Xiaomi's official unlock tool. This erases it, and Xiaomi can make you wait days.
+  2. Unzip FloatOS-xiaomi-nabu.zip.
+  3. Turn the tablet off. Hold Power and Volume Down until it says FASTBOOT. Connect the cable.
+  4. In the unzipped folder, run these one at a time. Each must say OKAY before the next.
+       fastboot getvar product            it must answer "nabu". If not, stop.
+       fastboot erase dtbo
+       fastboot flash userdata xiaomi-nabu.img
+       fastboot flash boot boot.img
+       fastboot reboot
+  5. The first start can take a few minutes.
+
+XIAOMI PAD 5 PRO
+  Steps 1 to 3 as above, with the file for your screen. Then:
+       fastboot getvar product            it must answer "elish". If not, stop.
+       fastboot erase dtbo_b
+       fastboot flash userdata xiaomi-elish.img
+       fastboot flash boot_b boot.img
+       fastboot set_active b
+       fastboot reboot
+
+XIAOMI MI PAD 4
+  Try it from an SD card first. Nothing on the tablet is replaced, but unlocking (step 1) still erases it.
+  Steps 1 to 3 as for the Pad 5, with the file for your version. Then:
+  a. Write xiaomi-clover.img to an SD card with Rufus. The card is erased. Put the card in the tablet.
+  b.   fastboot getvar product            it must answer "clover". If not, stop.
+       fastboot boot boot.img
+     This starts FloatOS once. Turn the tablet off and on, and Android is back.
+  Only if that works, and you want it to stay:
+       fastboot flash userdata xiaomi-clover.img
+       fastboot flash boot boot.img
+       fastboot reboot
+"KUKUI" CHROMEBOOK TABLETS (for example the Lenovo Chromebook Duet)
+  Wiki page: "Chrome OS devices". It has the button presses for tablets without a keyboard.
+  1. Turn on developer mode. This erases the tablet.
+  2. In ChromeOS press Ctrl+Alt+T, type  shell  and then:
+       sudo crossystem dev_boot_usb=1 dev_boot_signed_only=0
+  3. Write google-kukui.img to a USB stick or SD card with Rufus. The stick is erased.
+  4. Put it in the tablet, restart, and press Ctrl+U on the start screen. ChromeOS stays on the tablet.
+
+OLD SAMSUNG TABLETS (Tab 2, Tab 3 8.0, Note 8.0, Note 10.1)
+  You need the program Heimdall on a computer. On Windows it also needs a special USB driver.
+  1. Turn the tablet off. Hold Power and Volume Down until a warning shows, then press Volume Up. Connect the cable.
+  2. Send the start file:
+       Tab 2:                          heimdall flash --KERNEL boot.img
+       Tab 3, Note 8.0, Note 10.1:     heimdall flash --BOOT boot.img
+     If Heimdall says the file is too large, stop. Do not use --skip-size-check.
+  3. The tablet restarts. Go back to the same screen as in step 1.
+  4. Send the system. Use the large storage part, because the normal system part can be too small:
+       Tab 2:                          heimdall flash --DATAFS <the large .img file>
+       Tab 3, Note 8.0, Note 10.1:     heimdall flash --USERDATA <the large .img file>
+     This step can fail: Heimdall cannot always write such files. Android will not start any more by then,
+     so have the original Samsung software ready.
+  Note 10.1: the wiki warns that the newest system ("edge") does not fit on this tablet, because its start file was
+  8.2 MB. FloatOS uses "edge", but the start file here is 7.0 MB and the space is 8 MB, so it should fit.
+ALL OTHERS
+  Follow the model's wiki page. Where it says "pmbootstrap flasher flash_kernel", use boot.img from the zip,
+  and where it says "flash_rootfs", use the large .img file. If a step is not clear, do not guess: ask first.
+
+
+GOING BACK TO ANDROID
+  You need the original software for your exact model from its maker. Find and download it BEFORE you start.

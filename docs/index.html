@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download FloatOS</title>
+<meta name="description" content="FloatOS is a light system for old computers and tablets. Download the file for your device.">
+<style>
+:root{--bg:#0f2a22;--card:#173a2f;--line:rgba(255,255,255,.14);--ink:#eef7f2;--soft:#b3cdc1;--ac:#8fdcb4;--acink:#062417;--warn:#ffd48a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:44px 20px 80px}
+h1{font-size:38px;line-height:1.15;margin:0 0 8px}
+h2{font-size:23px;margin:0 0 6px}
+p{margin:0 0 14px}
+.soft{color:var(--soft)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+a{color:var(--ac)}
+.get{display:inline-block;background:var(--ac);color:var(--acink);font-weight:600;text-decoration:none;padding:11px 20px;border-radius:12px}
+.get:hover{filter:brightness(1.08)}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol,ul{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+.dev{border-top:1px solid var(--line);padding:16px 0}
+.dev:first-child{border-top:0}
+.dev b{font-size:18px}
+.dev p{margin:2px 0 10px}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files .get{padding:8px 14px;font-size:15px}
+.no .get{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.warn{color:var(--warn)}
+summary{cursor:pointer;font-weight:600;margin-top:6px}
+#list{margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Download FloatOS</h1>
+<p class="soft">A light system for old computers and tablets. You download it once. After that, new versions install from inside FloatOS: Settings, Updates.</p>
+
+<section>
+<h2>Computer or laptop</h2>
+<p>Starts from a USB stick. Windows stays as it is.</p>
+<p><a class="get" href="https://github.com/antonissoro-boop/get-floatos/releases/latest/download/floatos-amd64.iso">Download for computers</a> <span class="soft">about 1.3 GB</span></p>
+<ol>
+<li>Get <a href="https://rufus.ie">Rufus</a> and a USB stick of 8 GB or more. Everything on the stick is erased.</li>
+<li>In Rufus choose the stick and the file. Move "Persistent partition size" to at least 2 GB. Without this, updates and files are gone when you turn it off.</li>
+<li>Press Start. Then turn on the old computer, press F12, F9, Esc or F2 until a menu shows, and choose the stick.</li>
+</ol>
+<p class="soft">Tested in a pretend computer only. Please try it on one you do not need.</p>
+</section>
+
+<section>
+<h2>Tablet, keeping Android</h2>
+<p>FloatOS as an app that can become the home screen. For Android 7 and newer. Nothing is erased.</p>
+<p><a class="get" href="FloatOS.apk">Download the app</a> <span class="soft">under 1 MB</span></p>
+<p class="soft">Open the file on the tablet and allow the installation. The app does not update by itself yet.</p>
+</section>
+
+<section>
+<h2>Tablet, without Android</h2>
+<p class="warn">This erases the tablet, and it can stop it from starting. Nobody has tried these files on a real tablet yet. Use only the file for your exact model.</p>
+<label for="q">Your tablet's name or model number</label>
+<input id="q" type="search" placeholder="For example Pad 5 or SM-T310" autocomplete="off">
+<p class="soft" style="margin-top:8px">It is in the tablet's Settings, under "About tablet".</p>
+<div id="list" aria-live="polite"></div>
+<p>The steps for each tablet are in the <a href="tablets.txt">tablet guide</a>. Read it before you start.</p>
+</section>
+</main>
+<script>
+var AT = 'https://github.com/antonissoro-boop/get-floatos/releases/download/tablets/FloatOS-';
+// name, model numbers, what to expect, files [text, name], 1 = not recommended
+var T = [
+ ['Xiaomi Pad 5', '21051182G nabu', 'One of the best choices. No camera; battery and sound partly.', [['Download', 'xiaomi-nabu']]],
+ ['Xiaomi Pad 5 Pro', 'elish', 'One of the best choices. The guide says how to find out which screen you have.', [['BOE screen', 'xiaomi-elish--boe'], ['CSOT screen', 'xiaomi-elish--csot']]],
+ ['Xiaomi Mi Pad 4', 'clover', 'One of the best choices. Can be tried from an SD card first.', [['Wi-Fi', 'xiaomi-clover--clover'], ['LTE, 8 inch', 'xiaomi-clover--cloverlte'], ['Plus, 10 inch', 'xiaomi-clover--cloverplus']]],
+ ['Chromebook tablets of the "Kukui" kind', 'lenovo chromebook duet google', 'One of the best choices. Starts from a USB stick or SD card.', [['Download', 'google-kukui']]],
+ ['Samsung Galaxy Tab 3 8.0', 'SM-T310 SM-T311 SM-T315', 'Uses Firefox. The screen works partly; no camera.', [['SM-T310', 'samsung-lt01--wifi'], ['SM-T311', 'samsung-lt01--3g'], ['SM-T315', 'samsung-lt01--lte']]],
+ ['Samsung Galaxy Note 8.0', 'GT-N5100 GT-N5110', 'Uses Firefox. No sound.', [['Download', 'samsung-kona']]],
+ ['Samsung Galaxy Note 10.1', 'GT-N8000 GT-N8010 GT-N8013', 'Uses Firefox. Wi-Fi and sound partly.', [['Download', 'samsung-p4note']]],
+ ['Samsung Galaxy Tab 2 7.0', 'GT-P3100 GT-P3110 GT-P3113', 'Uses Firefox. No sound, very slow.', [['Download', 'samsung-espresso7']]],
+ ['Samsung Galaxy Tab 2 10.1', 'GT-P5100 GT-P5110 GT-P5113', 'Uses Firefox. No sound, very slow.', [['Download', 'samsung-espresso10']]],
+ ['Xiaomi Pad 6', 'pipa', 'Needs U-Boot, an extra part you must build yourself.', [['CSOT screen', 'xiaomi-pipa--csot'], ['Tianma screen', 'xiaomi-pipa--tianma']]],
+ ['PineTab 2', 'pine64', 'Needs U-Boot first, or it will not start.', [['Version 2.0', 'pine64-pinetab2--v2'], ['Version 0.1', 'pine64-pinetab2--v0']]],
+ ['Microsoft Surface RT', '1516', 'Uses Firefox. Needs a "jailbreak" first.', [['Download', 'microsoft-surface-rt']]],
+ ['Xiaomi Mi Pad (first)', 'mocha', 'Uses Firefox. Needs U-Boot; no sound.', [['Download', 'xiaomi-mocha']]],
+ ['Google Nexus 10', 'manta GT-P8110', 'Uses Firefox. Needs U-Boot.', [['Download', 'google-manta']]],
+ ['Samsung Galaxy Tab Pro 10.1', 'SM-T520', 'Uses Firefox. Needs U-Boot; no sound.', [['Download', 'samsung-n2awifi']]],
+ ['Samsung Galaxy Note 10.1 2014', 'SM-P600', 'Uses Firefox. Needs U-Boot; no sound.', [['Download', 'samsung-n1awifi']]],
+ ['Samsung Galaxy Note Pro 12.2', 'SM-P900', 'Uses Firefox. Needs U-Boot; no sound.', [['Download', 'samsung-v1awifi']]],
+ ['Google Nexus 7 (2013)', 'flo', 'Screen, touch and Wi-Fi are reported not to work.', [['Download anyway', 'asus-flo']], 1],
+ ['Samsung Galaxy Tab S 8.4 LTE', 'SM-T705', 'The screen does not work.', [['Download anyway', 'samsung-klimtlte']], 1],
+ ['Samsung Galaxy Tab S 10.5', 'SM-T800', 'The battery does not work, touch only partly.', [['Download anyway', 'samsung-chagallwifi']], 1],
+ ['Samsung Galaxy Note 10.1 2014 LTE', 'SM-P605', 'The screen is not known to work.', [['Download anyway', 'samsung-lt03lte']], 1],
+ ['Samsung Galaxy Tab 4 8.0', 'SM-T330', 'Works only partly, and does not charge.', [['Download anyway', 'samsung-milletwifi']], 1],
+ ['Amazon Fire 7 (2015)', 'ford', 'Has to be hacked first, and needs another kind of file.', [['Download anyway', 'amazon-ford']], 1],
+ ['Xiaomi Pad 6S Pro 12.4', 'sheng', 'A mistake can lock it, and the repair is usually paid.', [['Download anyway', 'xiaomi-sheng']], 1]
+];
+var q = document.getElementById('q'), list = document.getElementById('list');
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function row(t) {
+  var d = el('div', 'dev' + (t[4] ? ' no' : '')), f = el('div', 'files');
+  d.appendChild(el('b', '', t[0]));
+  d.appendChild(el('p', t[4] ? 'warn' : 'soft', (t[4] ? 'Not recommended. ' : '') + t[2]));
+  t[3].forEach(function (x) { var a = el('a', 'get', x[0]); a.href = AT + x[1] + '.zip'; a.setAttribute('aria-label', x[0] + ', ' + t[0]); f.appendChild(a); });
+  d.appendChild(f); return d;
+}
+function plain(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+function draw() {
+  var words = q.value.trim().split(/\s+/).map(plain).filter(Boolean);
+  var hit = T.filter(function (t) { var s = (t[0] + ' ' + t[1] + ' ' + t[3].join(' ')).split(/[\s-]+/).map(plain); return words.every(function (w) { return s.some(function (x, i) { return s.slice(i).join('').indexOf(w) === 0; }); }); });
+  list.textContent = '';
+  if (!words.length) {
+    var m = el('details'); m.appendChild(el('summary', '', 'Show all ' + T.length + ' tablets')); T.forEach(function (t) { m.appendChild(row(t)); }); list.appendChild(m);
+  } else if (hit.length) hit.forEach(function (t) { list.appendChild(row(t)); });
+  else list.appendChild(el('p', '', 'There is no file for that tablet. Use the Android app above instead. iPads cannot run FloatOS.'));
+}
+q.oninput = draw; draw();
+</script>
+</body>
+</html>
