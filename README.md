@@ -4,6 +4,8 @@ A light system for old computers and tablets.
 
 ## [Go to the download page](https://antonissoro-boop.github.io/get-floatos/)
 
+**[Try it in your browser](https://antonissoro-boop.github.io/get-floatos/try/)** without downloading anything.
+
 You download FloatOS once. New versions install from inside it: **Settings, Updates**.
 
 | For | File |
