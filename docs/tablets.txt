@@ -124,3 +124,15 @@ ALL OTHERS
 
 GOING BACK TO ANDROID
   You need the original software for your exact model from its maker. Find and download it BEFORE you start.
+
+HUAWEI MATEPAD T 10 (AGR) AND T 10S (AGS3)
+  Huawei does not let anyone unlock these tablets, so Android cannot be removed.
+  FloatOS runs on them as an app, and it can be the home screen. Nothing is erased.
+  1. On the tablet, open the download page and get the FloatOS app (FloatOS.apk).
+  2. Open the file. If the tablet asks, allow your browser to install apps.
+     If the tablet has "Pure mode", it blocks apps that are not from AppGallery.
+  3. Open FloatOS. To make it the home screen, open Settings, Apps, Default apps,
+     Launcher, and choose FloatOS. The names can be a little different.
+  4. If FloatOS asks for a newer web engine, update "Huawei WebView" in AppGallery,
+     and look in Settings, System and updates, Software update.
+  Not tried on a real one yet.

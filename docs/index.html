@@ -60,7 +60,7 @@ summary{cursor:pointer;font-weight:600;margin-top:6px}
 
 <section>
 <h2>Tablet, keeping Android</h2>
-<p>FloatOS as an app that can become the home screen. For Android 7 and newer. Nothing is erased.</p>
+<p>FloatOS as an app that can become the home screen. For Android 7 and newer, and for the Huawei MatePad T 10 and T 10s. Nothing is erased.</p>
 <p><a class="get" href="FloatOS.apk">Download the app</a> <span class="soft">under 1 MB</span></p>
 <p class="soft">Open the file on the tablet and allow the installation. The app does not update by itself yet.</p>
 </section>
@@ -79,6 +79,8 @@ summary{cursor:pointer;font-weight:600;margin-top:6px}
 var AT = 'https://github.com/antonissoro-boop/get-floatos/releases/download/tablets/FloatOS-';
 // name, model numbers, what to expect, files [text, name], 1 = not recommended
 var T = [
+ ['Huawei MatePad T 10', 'AGR-L09 AGR-W09 AGRK-L09 AGRK-W09 matepad10 matepadt10', 'Huawei locks this tablet, so Android stays. FloatOS runs as an app and can be the home screen. Nothing is erased.', [['Download the app', 'app']]],
+ ['Huawei MatePad T 10s', 'AGS3-L09 AGS3-W09 AGS3K-L09 AGS3K-W09 matepad10s matepadt10s', 'Huawei locks this tablet, so Android stays. FloatOS runs as an app and can be the home screen. Nothing is erased.', [['Download the app', 'app']]],
  ['Xiaomi Pad 5', '21051182G nabu', 'One of the best choices. No camera; battery and sound partly.', [['Download', 'xiaomi-nabu']]],
  ['Xiaomi Pad 5 Pro', 'elish', 'One of the best choices. The guide says how to find out which screen you have.', [['BOE screen', 'xiaomi-elish--boe'], ['CSOT screen', 'xiaomi-elish--csot']]],
  ['Xiaomi Mi Pad 4', 'clover', 'One of the best choices. Can be tried from an SD card first.', [['Wi-Fi', 'xiaomi-clover--clover'], ['LTE, 8 inch', 'xiaomi-clover--cloverlte'], ['Plus, 10 inch', 'xiaomi-clover--cloverplus']]],
@@ -110,7 +112,7 @@ function row(t) {
   var d = el('div', 'dev' + (t[4] ? ' no' : '')), f = el('div', 'files');
   d.appendChild(el('b', '', t[0]));
   d.appendChild(el('p', t[4] ? 'warn' : 'soft', (t[4] ? 'Not recommended. ' : '') + t[2]));
-  t[3].forEach(function (x) { var a = el('a', 'get', x[0]); a.href = AT + x[1] + '.zip'; a.setAttribute('aria-label', x[0] + ', ' + t[0]); f.appendChild(a); });
+  t[3].forEach(function (x) { var a = el('a', 'get', x[0]); a.href = x[1] === 'app' ? 'FloatOS.apk' : AT + x[1] + '.zip'; a.setAttribute('aria-label', x[0] + ', ' + t[0]); f.appendChild(a); });
   d.appendChild(f); return d;
 }
 function plain(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ''); }
