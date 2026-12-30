@@ -1,0 +1,16 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001H[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001HBdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x4,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x4,0x0)
+[    0.656916] udevd[91]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/cdrom/cdrom.ko.zst error=No such file or directory
+[    0.657406] udevd[92]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/char/tpm/tpm_tis_core.ko.zst error=No such file or directory
+[    0.661991] udevd[92]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/char/tpm/tpm_tis_core.ko.zst error=No such file or directory
+[    0.665036] udevd[98]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/char/tpm/tpm_tis_core.ko.zst error=No such file or directory
+[    0.667514] udevd[100]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/char/tpm/tpm_tis_core.ko.zst error=No such file or directory
+[    0.667620] udevd[90]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/char/tpm/tpm_tis_core.ko.zst error=No such file or directory
+[    0.672685] udevd[92]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/lib/crypto/gf128mul.ko.zst error=No such file or directory
+[    0.672715] udevd[92]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/powercap/intel_rapl_common.ko.zst error=No such file or directory
+[    0.673764] udevd[99]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/lib/crypto/gf128mul.ko.zst error=No such file or directory
+[    0.673790] udevd[99]: ctx=0x7f425ceea950 path=/lib/modules/7.3.11/kernel/drivers/powercap/intel_rapl_common.ko.zst error=No such file or directory
+
+Welcome to Nura! 
+Kernel 7.3.11 on an x86_64 (/dev/ttyS0)
+[9;5]floatos login: 

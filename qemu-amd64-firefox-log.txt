@@ -1,0 +1,43 @@
+--- tinydm ---
+Date:    Wed Dec 30 11:05:41 EET 2026
+Session: /usr/share/xsessions/floatos.desktop
+Desktop: floatos
+Exec:    dbus-run-session /usr/share/floatos/start.sh
+---
+xauth:  file /home/float/.serverauth.1998 does not exist
+xauth:  file /home/float/.Xauthority does not exist
+xauth:  file /home/float/.Xauthority does not exist
+
+
+X.Org X Server 1.26.1
+X Protocol Version 11, Revision 0
+Current Operating System: Linux floatos 7.3.11 #1-stable SMP PREEMPT_DYNAMIC Thu Dec 24 00:56:28 UTC 2026 x86_64
+Kernel command line: initrd=initramfs quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon console=tty1 console=ttyS0,115200 pmos.force-partition-resize psi=1 pmos_boot_uuid=92EC-17BE pmos_root_uuid=ef4a3a38-fcee-48ea-8aea-6611b397c390 pmos_rootfsopts=defaults
+ 
+Current version of pixman: 0.46.4
+	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(==) Log file: "/var/log/Xorg.0.log", Time: Wed Dec 30 11:05:41 2026
+(==) Using config directory: "/etc/X11/xorg.conf.d"
+(==) Using system config directory "/usr/share/X11/xorg.conf.d"
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+FloatOS runs from /usr/share/floatos
+dbus-daemon[2069]: [session uid=10000 pid=2069 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=10000 pid=2090 comm="/usr/lib/firefox-esr/firefox-esr --no-remote --nam" label="kernel")
+dbus-daemon[2069]: [session uid=10000 pid=2069 pidfd=5] Successfully activated service 'org.a11y.Bus'
+FloatOS runs from /home/float/.local/share/floatos/99.1
