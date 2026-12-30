@@ -1,0 +1,37 @@
+# Puts a small update online. Installed copies of FloatOS find it by themselves: Settings, Updates.
+# First raise VER in index.html, and upload index.html and usb.tar.gz.
+name: Publish an update
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What is new, with ; between the lines
+        required: true
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try good and bad updates
+        run: tar xf usb.tar.gz && python3 usb/test-update.py index.html
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          python3 usb/pack-update.py index.html new "$NOTES"; cat new/update.json
+          gh release view updates >/dev/null 2>&1 || gh release create updates --prerelease --title "Updates" --notes "FloatOS gets its updates from here by itself. There is nothing to download by hand."
+          gh release download updates --pattern update.json --dir old || echo "This is the first one."
+          python3 - <<'P'
+          import json, os
+          v = lambda f: [int(x) for x in json.load(open(f))["version"].split(".")]
+          if os.path.exists("old/update.json") and v("new/update.json") <= v("old/update.json"):
+              raise SystemExit("Raise VER in index.html first: this version is not newer than the one online.")
+          P
+          # The list goes last, so nobody is told about a file that is not there yet.
+          gh release upload updates new/floatos-*.tar.gz --clobber
+          gh release upload updates new/update.json --clobber

@@ -1,0 +1,105 @@
+# Builds FloatOS for tablets that can run without Android. Each tablet gets its own files.
+name: Build FloatOS for tablets
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: Which tablets
+        type: choice
+        options: [try, all]
+        default: try
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      tablets: ${{ steps.l.outputs.tablets }}
+      tag: ${{ steps.l.outputs.tag }}
+    steps:
+      - id: l
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T='"qemu-amd64","qemu-amd64-firefox","samsung-milletwifi","xiaomi-nabu"'
+          # The names with "--" are models that come in versions (Wi-Fi or LTE, or a different screen).
+          # They all go to one release that keeps its address, so the download page never changes.
+          if [ "${{ inputs.what }}" = all ]; then
+            T='"google-manta","samsung-espresso10","samsung-espresso7","asus-flo","samsung-chagallwifi","samsung-klimtlte","samsung-kona","samsung-lt03lte","samsung-milletwifi","samsung-n1awifi","samsung-n2awifi","samsung-p4note","samsung-v1awifi","xiaomi-nabu","xiaomi-mocha","xiaomi-sheng","amazon-ford","microsoft-surface-rt","google-kukui","samsung-lt01--wifi","samsung-lt01--3g","samsung-lt01--lte","xiaomi-clover--clover","xiaomi-clover--cloverlte","xiaomi-clover--cloverplus","xiaomi-elish--boe","xiaomi-elish--csot","xiaomi-pipa--csot","xiaomi-pipa--tianma","pine64-pinetab2--v0","pine64-pinetab2--v2"'
+            gh release view tablets -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create tablets -R "${{ github.repository }}" --prerelease --title "FloatOS for tablets" --notes "Only use the file made for your exact model. Not tried on real tablets yet. Later versions install from Settings, Updates."
+            echo "tag=tablets" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tablets=[$T]" >> "$GITHUB_OUTPUT"
+  tablet:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        tablet: ${{ fromJSON(needs.list.outputs.tablets) }}
+    env:
+      T: ${{ matrix.tablet }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the builder
+        run: |
+          tar xf usb.tar.gz; mkdir -p out
+          D="${T%-firefox}"; echo "D=${D%%--*}" >> "$GITHUB_ENV"; D="${D%%--*}"
+          git clone -q --depth 1 https://gitlab.nura.eco/nura/pmbootstrap.git /tmp/pmb
+          # A few tablets ship the same small settings file twice, which stops the installer.
+          sed -i 's/command_.append("--no-interactive")/command_.extend(["--no-interactive", "--force-overwrite"])/' /tmp/pmb/pmb/helpers/apk.py; grep -c force-overwrite /tmp/pmb/pmb/helpers/apk.py
+          printf '#!/bin/sh\nexec python3 /tmp/pmb/pmbootstrap.py --details-to-stdout --assume-yes "$@"\n' | sudo tee /usr/local/bin/pm >/dev/null; sudo chmod 755 /usr/local/bin/pm
+          (yes "" || true) | python3 /tmp/pmb/pmbootstrap.py init >/tmp/init.txt 2>&1 || { tail -n 40 /tmp/init.txt; exit 1; }
+          pm config device "$D"; case "$T" in *--*) pm config kernel "${T#*--}";; esac; pm config ui openbox; pm config user float; pm config hostname floatos
+          pm config service_manager openrc || pm config systemd never || true
+          pm config timezone Europe/Athens; pm config locale el_GR.UTF-8 || true
+          pm config
+      - name: Build the FloatOS package
+        run: |
+          A="$(pm config aports | tail -n1)"; [ -d "$A" ] || A="$HOME/.local/var/pmbootstrap/cache_git/pmaports"
+          ARCH="$(sed -n 's/^deviceinfo_arch="\(.*\)"/\1/p' "$A"/device/*/device-"$D"/deviceinfo)"; echo "ARCH=$ARCH" >> "$GITHUB_ENV"
+          cp "$A"/device/*/device-"$D"/deviceinfo out/deviceinfo.txt
+          mkdir -p "$A/temp/floatos"; cp usb/tablet/* "$A/temp/floatos/"
+          mkdir -p /tmp/k/floatos; cp -r usb/system/. /tmp/k/floatos/; cp index.html /tmp/k/floatos/; tar czf "$A/temp/floatos/floatos.tar.gz" -C /tmp/k floatos
+          case "$ARCH" in x86_64) B="chromium firefox-esr";; aarch64) B=chromium;; *) B=firefox-esr;; esac; sed -i "s/BROWSER/$B/" "$A/temp/floatos/APKBUILD"
+          pm checksum floatos; pm build --arch "$ARCH" floatos
+      - name: Put the system together
+        run: |
+          set -o pipefail
+          pm install --password floatos --no-sshd --add floatos 2>&1 | tee /tmp/install.txt | tail -n 200
+          pm export /tmp/export || true; ls -lhL /tmp/export | tee /tmp/export.txt; for f in /tmp/export/*; do case "$f" in *.img|*boot.img*) cp -L "$f" out/;; esac; done; ls -lh out
+      - name: Start it and take pictures
+        if: startsWith(matrix.tablet, 'qemu')
+        run: |
+          (sudo apt-get update -q; sudo apt-get install -y -q qemu-system-x86 ovmf imagemagick socat) >/dev/null 2>&1
+          I=out/qemu-amd64.img; truncate -s 8G $I; L=$(sudo losetup -Pf --show $I); lsblk $L; mkdir -p /tmp/r pictures
+          root() { for p in ${L}p*; do sudo mount $p /tmp/r 2>/dev/null || continue; [ -d /tmp/r/usr/share/floatos ] && return; sudo umount /tmp/r; done; return 1; }
+          root && { case "$T" in *firefox) sudo touch /tmp/r/usr/share/floatos/use-firefox;; esac; F=/tmp/r/usr/share/floatos; echo http://10.0.2.2:9000/update.json | sudo tee $F/updates-from >/dev/null; sudo cp usb/test-inside.py $F/
+            sudo sed -i '2i (sleep 200; python3 /usr/share/floatos/test-inside.py 99.1 >"$HOME/.floatos-test.txt" 2>\&1) \&' $F/start.sh; sed -n 1,4p $F/start.sh; sudo umount /tmp/r; }; sudo losetup -d $L
+          sed "s/^const VER='.*';/const VER='99.1';/" index.html > /tmp/99.html; python3 usb/pack-update.py /tmp/99.html /tmp/site "Only a test"
+          (cd /tmp/site && nohup python3 -m http.server 9000 >/tmp/site.log 2>&1 &)
+          sudo qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 2048 -vga virtio -display none -nic user -bios /usr/share/ovmf/OVMF.fd \
+            -drive file=$I,format=raw,if=virtio -serial file:/tmp/serial.txt -monitor unix:/tmp/m.sock,server,nowait &
+          say() { echo "$1" | sudo socat - UNIX-CONNECT:/tmp/m.sock >/dev/null; }
+          pic() { say "screendump /tmp/p.ppm"; sleep 1; sudo convert /tmp/p.ppm "pictures/$T-$1.png"; }
+          sleep 60; pic 1; sleep 60; pic 2-lock; say "sendkey spc"; sleep 6; pic 3-desktop
+          say "sendkey ctrl-k"; sleep 3; for k in e x a m p l e dot c o m; do say "sendkey $k"; sleep 0.3; done
+          sleep 2; pic 4-search; say "sendkey ret"; sleep 30; pic 5-website; sleep 110; pic 6-updated; say system_powerdown; sleep 12; say quit || true; sleep 2
+          L=$(sudo losetup -Pf --show $I); root && { sudo cat /tmp/r/home/float/.floatos-test.txt | tee "pictures/$T-update.txt"; sudo cat /tmp/r/home/float/.local/state/tinydm.log /tmp/r/home/float/.floatos.log 2>/dev/null | tail -n 120 > "pictures/$T-log.txt"; sudo tail -n 150 /tmp/r/var/log/messages > "pictures/$T-messages.txt" 2>/dev/null; } || true
+          sudo tail -c 6000 /tmp/serial.txt > "pictures/$T-serial.txt"; rm -f $I
+      - name: Save what happened
+        if: always()
+        run: |
+          mkdir -p pictures; { echo "result: ${{ job.status }}"; ls -lh out; echo "--- made"; cat /tmp/export.txt; echo "--- errors"; grep -n -i -B3 -A1 "ERROR" /tmp/install.txt | cut -c1-300 | head -n 60; echo "--- end"; tail -n 60 /tmp/install.txt; sudo tail -n 80 "$HOME/.local/var/pmbootstrap/log.txt"; } > "pictures/$T-build.txt" 2>&1 || true
+          cd pictures && git init -q -b "try-$T" && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -q --allow-empty -m "$T ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "try-$T"
+      - name: Offer the files for download
+        if: inputs.what != 'try'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && zip -q -1 "../FloatOS-$T.zip" * && cd .. && ls -lh "FloatOS-$T.zip"
+          gh release upload "${{ needs.list.outputs.tag }}" "FloatOS-$T.zip" --clobber

@@ -1,0 +1,69 @@
+# Starts the newest finished FloatOS file with the project's current files on top, installs a pretend update,
+# restarts, and writes down what goes wrong.
+name: Check FloatOS
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the finished file and the tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar xf usb.tar.gz
+          (sudo apt-get update -q && sudo apt-get install -y -q qemu-system-x86 imagemagick socat xorriso) >/dev/null 2>&1 &
+          gh release download --pattern '*.iso' --dir /tmp/iso & wait
+          ls -lh /tmp/iso
+          xorriso -indev /tmp/iso/*.iso -find / -name 'boot*.efi' 2>/dev/null || true
+      - name: Make the note-taking disk
+        run: |
+          D=/tmp/d; mkdir -p $D/rw/opt/floatos $D/rw/etc/systemd/system/multi-user.target.wants $D/work
+          echo "/ union" > $D/persistence.conf
+          python3 -m py_compile usb/system/server.py; rm -rf usb/system/__pycache__; bash -n usb/build.sh; mkdir -p $D/rw/etc/skel
+          printf '#!/bin/sh\nexec /opt/floatos/start.sh >"$HOME/.floatos.log" 2>&1\n' > $D/rw/etc/skel/.xsession; chmod 755 $D/rw/etc/skel/.xsession
+          cp -r usb/system/. $D/rw/opt/floatos/; cp index.html $D/rw/opt/floatos/; chmod 755 $D/rw/opt/floatos/*.sh $D/rw/opt/floatos/*.py
+          cp usb/test-inside.py $D/rw/opt/; echo http://10.0.2.2:9000/update.json > $D/rw/opt/floatos/updates-from
+          sed "s/^const VER='.*';/const VER='99.1';/" index.html > /tmp/99.html; python3 usb/pack-update.py /tmp/99.html /tmp/site "Only a test"
+          (cd /tmp/site && nohup python3 -m http.server 9000 >/tmp/site.log 2>&1 &)
+          cat > $D/rw/opt/notes.sh <<'N'
+          #!/bin/bash
+          exec >/dev/ttyS0 2>&1
+          sleep "$1"; echo "=== NOTES after $1 s"; uptime; free -m
+          export DISPLAY=:0 XAUTHORITY=$(ls -t /home/float/.Xauthority /home/float/.serverauth* 2>/dev/null | head -n1)
+          echo "--- log"; tail -n 60 /home/float/.floatos.log
+          echo "--- programs"; ps axo pid,etimes,pcpu,rss,args | grep -Ev ' \[|ps axo|grep' | cut -c1-230 | tail -n 60
+          echo "--- windows"; wmctrl -lxG; xwininfo -root -tree | head -n 40; xrandr
+          echo "--- page"; python3 -c "import urllib.request as u;r=u.Request('http://localhost:8123/host',headers={'X-Computer':'1'});print(u.urlopen(r).read())" 2>&1 | tail -n 2
+          echo "--- faults"; systemctl --failed --no-pager; journalctl -b -p warning --no-pager | tail -n 50
+          python3 /opt/test-inside.py 99.1 2>&1
+          sync; echo "=== END"
+          N
+          sed -i 's/^          //' $D/rw/opt/notes.sh; chmod 755 $D/rw/opt/notes.sh
+          printf '[Unit]\nDescription=Notes\n[Service]\nExecStart=/opt/notes.sh 75\n' > $D/rw/etc/systemd/system/notes.service
+          ln -s ../notes.service $D/rw/etc/systemd/system/multi-user.target.wants/notes.service
+          sudo chown -R root:root $D; truncate -s 1500M /tmp/extra.img; sudo mkfs.ext4 -q -L persistence -d $D /tmp/extra.img
+      - name: Start it and take pictures
+        run: |
+          mkdir -p pictures; sudo chmod 666 /tmp/extra.img
+          sudo qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 2048 -vga std -display none -nic user -cdrom /tmp/iso/*.iso -boot d \
+            -drive file=/tmp/extra.img,format=raw,if=virtio -serial file:/tmp/notes.txt -monitor unix:/tmp/m.sock,server,nowait &
+          say() { echo "$1" | sudo socat - UNIX-CONNECT:/tmp/m.sock >/dev/null; }
+          pic() { say "screendump /tmp/p.ppm"; sleep 1; sudo convert /tmp/p.ppm "pictures/$1.png"; }
+          sleep 45; pic check-1; sleep 30; pic check-2
+          say "sendkey spc"; sleep 5; pic check-3-desktop
+          say "sendkey ctrl-k"; sleep 2; for k in e x a m p l e dot c o m; do say "sendkey $k"; sleep 0.3; done
+          sleep 2; pic check-4-search; say "sendkey ret"; sleep 25; pic check-5-chromium
+          ends() { for i in $(seq 60); do [ "$(sudo grep -c "=== END" /tmp/notes.txt)" -ge "$1" ] && break; sleep 4; done; }
+          ends 1; pic check-6-updated; say system_reset; ends 2; say "sendkey spc"; sleep 5; pic check-7-restarted
+          sudo grep TEST /tmp/notes.txt || true; say quit || true; sudo cp /tmp/notes.txt pictures/notes.txt; sudo chmod 644 pictures/*
+      - name: Save the pictures in the project
+        if: always()
+        run: |
+          cd pictures && git init -q -b check && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -q --allow-empty -m "Check ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check

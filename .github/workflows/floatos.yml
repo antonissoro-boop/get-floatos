@@ -1,0 +1,53 @@
+# Builds FloatOS for computers without Windows or Android, starts it in a pretend computer and takes pictures.
+name: Build FloatOS
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: tar xf usb.tar.gz && ls -R usb
+      - name: Build the system
+        run: docker run --rm --privileged -v "$PWD:/src" -w /src debian:trixie bash usb/build.sh amd64 2>&1 | tee build-log.txt; test -f usb/floatos-amd64.iso
+      - name: Look inside
+        run: |
+          sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf xorriso imagemagick socat
+          ls -lh usb/floatos-amd64.iso
+          xorriso -indev usb/floatos-amd64.iso -find / -name 'boot*.efi' 2>/dev/null
+      - name: Start it and take pictures
+        run: |
+          mkdir -p pictures
+          try() { # name, seconds to wait, extra options
+            sudo qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 2048 -vga std -display none -nic user \
+              -cdrom usb/floatos-amd64.iso -monitor unix:/tmp/m.sock,server,nowait $3 &
+            say() { echo "$1" | sudo socat - UNIX-CONNECT:/tmp/m.sock >/dev/null; }
+            pic() { say "screendump /tmp/p.ppm"; sleep 2; sudo convert /tmp/p.ppm "pictures/$1.png"; }
+            sleep 30; pic "$n-1-starting"; sleep "$2"; pic "$n-2-lock"
+            say "sendkey spc"; sleep 6; pic "$n-3-desktop"
+            say "sendkey ctrl-k"; sleep 3
+            for k in e x a m p l e dot c o m; do say "sendkey $k"; sleep 0.3; done
+            sleep 2; pic "$n-4-search"; say "sendkey ret"; sleep 25; pic "$n-5-chromium"
+            say quit; sleep 3; sudo rm -f /tmp/m.sock
+          }
+          n=old-pc; try old-pc 90 ""
+          n=new-pc; try new-pc 90 "-bios /usr/share/ovmf/OVMF.fd"
+      - name: Save the pictures in the project
+        if: always()
+        run: |
+          mkdir -p /tmp/show && cp pictures/*.png /tmp/show/ 2>/dev/null || true
+          tail -n 150 build-log.txt > /tmp/show/log.txt 2>/dev/null || true
+          cd /tmp/show && git init -q -b pictures && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -q --allow-empty -m "Pictures of build ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pictures
+      - name: Offer the file for download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "usb/READ ME.txt" READ-ME.txt; V=$(sed -n "s/^const VER='\(.*\)';$/\1/p" index.html)
+          (cd usb && sha256sum floatos-amd64.iso > ../floatos-amd64.sha256)
+          gh release create "build-${{ github.run_number }}" usb/floatos-amd64.iso floatos-amd64.sha256 READ-ME.txt --latest --title "FloatOS $V for computers" --notes "For PCs and laptops, without Windows. Write floatos-amd64.iso to a USB stick with Rufus. Later versions install from Settings, Updates."
