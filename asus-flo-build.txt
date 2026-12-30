@@ -1,0 +1,77 @@
+result: success
+total 1.9G
+-rw-r--r-- 1 runner runner 2.8G Dec 30 09:06 asus-flo.img
+-rw-r--r-- 1 runner runner  23M Dec 30 09:06 boot.img
+-rw-r--r-- 1 runner runner 1.1K Dec 30 09:04 deviceinfo.txt
+-rw-r--r-- 1 runner runner 245K Dec 30 09:06 lk2nd.img
+--- made
+total 2.0G
+-rw-r--r-- 1 root   12345  2.8G Dec 30 09:06 asus-flo.img
+-rw-r--r-- 1 root   root    23M Dec 30 09:06 boot.img
+drwxr-xr-x 2 runner runner 4.0K Dec 30 09:06 dtbs
+-rw-r--r-- 1 root   root    13M Dec 30 09:06 initramfs
+-rw-r--r-- 1 root   root   245K Aug  4 19:27 lk2nd.img
+-rwxr-xr-x 1 root   root    11M Dec 27 09:31 vmlinuz-stable
+--- errors
+--- end
+[09:06:49] % sudo losetup --json --list[0m
+{
+   "loopdevices": [
+      {
+         "name": "/dev/loop1",
+         "sizelimit": 0,
+         "offset": 0,
+         "autoclear": true,
+         "ro": true,
+         "back-file": "/var/lib/snapd/snaps/snapd_28332.snap",
+         "dio": false,
+         "log-sec": 512
+      },{
+         "name": "/dev/loop2",
+         "sizelimit": 0,
+         "offset": 0,
+         "autoclear": false,
+         "ro": false,
+         "back-file": "/home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/asus-flo.img",
+         "dio": false,
+         "log-sec": 512
+      },{
+         "name": "/dev/loop0",
+         "sizelimit": 0,
+         "offset": 0,
+         "autoclear": true,
+         "ro": true,
+         "back-file": "/var/lib/snapd/snaps/core22_3177.snap",
+         "dio": false,
+         "log-sec": 512
+      }
+   ]
+}
+[09:06:49] % sudo kpartx -d /dev/loop2[0m
+[09:06:49] % sudo losetup -d /dev/loop2[0m
+[09:06:49] % sudo rm /home/runner/.local/var/pmbootstrap/chroot_native/in-pmbootstrap[0m
+[09:06:49] [0m
+[09:06:49] [92m*** FLASHING INFORMATION ***[0m
+[09:06:49] Run the following to flash your installation to the target device:[0m
+[09:06:49] * pmbootstrap flasher flash_rootfs[0m
+[09:06:49]   Flashes the generated rootfs image to your device:[0m
+[09:06:49]   /home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/asus-flo.img[0m
+[09:06:49]   ([94mNOTE:[0m This file has a partition table, which contains /boot and / subpartitions. That way we don't need to change the partition layout on your device.)[0m
+[09:06:49] * pmbootstrap flasher flash_kernel[0m
+[09:06:49]   Flashes the kernel + initramfs to your device:[0m
+[09:06:49]   /home/runner/.local/var/pmbootstrap/chroot_rootfs_asus-flo/boot[0m
+[09:06:49]   ([94mNOTE:[0m fastboot also supports booting the kernel/initramfs directly without flashing. Use 'pmbootstrap flasher boot' to do that.)[0m
+[09:06:49] * Your device supports and may even require flashing lk2nd. You should flash it before flashing anything else. Use 'pmbootstrap flasher flash_lk2nd' to do that.[0m
+[09:06:49] * If the above steps do not work, you can also create symlinks to the generated files with 'pmbootstrap export' and flash outside of pmbootstrap.[0m
+[09:06:49] [0m
+[09:06:49] [92m*** SSH DAEMON INFORMATION ***[0m
+[09:06:49] SSH daemon is disabled (--no-sshd).[0m
+[09:06:49] [0m
+[09:06:49] [92m*** FIREWALL INFORMATION ***[0m
+[09:06:49] Firewall is enabled, but will not work (no support in kernel config for nftables).[0m
+[09:06:49] If/when the kernel supports it in the future, it will work automatically.[0m
+[09:06:49] For more information: https://nura.eco/firewall[0m
+[09:06:49] [0m
+[09:06:49] [94mNOTE:[0m chroot is still active (use 'pmbootstrap shutdown' as necessary)[0m
+[09:06:49] [92mDONE![0m[0m
+tail: cannot open '/home/runner/.local/var/pmbootstrap/log.txt' for reading: No such file or directory
