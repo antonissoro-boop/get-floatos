@@ -84,9 +84,9 @@ jobs:
             -drive file=$I,format=raw,if=virtio -serial file:/tmp/serial.txt -monitor unix:/tmp/m.sock,server,nowait &
           say() { echo "$1" | sudo socat - UNIX-CONNECT:/tmp/m.sock >/dev/null; }
           pic() { say "screendump /tmp/p.ppm"; sleep 1; sudo convert /tmp/p.ppm "pictures/$T-$1.png"; }
-          sleep 60; pic 1; sleep 60; pic 2-lock; say "sendkey spc"; sleep 6; pic 3-desktop
+          sleep 60; pic 1; sleep 60; case "$T" in *firefox) sleep 60;; esac; pic 2-lock; say "sendkey spc"; sleep 6; pic 3-desktop
           say "sendkey ctrl-k"; sleep 3; for k in e x a m p l e dot c o m; do say "sendkey $k"; sleep 0.3; done
-          sleep 2; pic 4-search; say "sendkey ret"; sleep 30; pic 5-website; sleep 110; pic 6-updated; say system_powerdown; sleep 12; say quit || true; sleep 2
+          sleep 2; pic 4-search; say "sendkey ret"; sleep 30; pic 5-website; sleep 200; pic 6-updated; say system_powerdown; sleep 12; say quit || true; sleep 2
           L=$(sudo losetup -Pf --show $I); root && { sudo cat /tmp/r/home/float/.floatos-test.txt | tee "pictures/$T-update.txt"; sudo cat /tmp/r/home/float/.local/state/tinydm.log /tmp/r/home/float/.floatos.log 2>/dev/null | tail -n 120 > "pictures/$T-log.txt"; sudo tail -n 150 /tmp/r/var/log/messages > "pictures/$T-messages.txt" 2>/dev/null; } || true
           sudo tail -c 6000 /tmp/serial.txt > "pictures/$T-serial.txt"; rm -f $I
       - name: Save what happened
