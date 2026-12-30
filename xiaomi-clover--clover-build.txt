@@ -1,0 +1,81 @@
+result: success
+total 1.4G
+-rw-r--r-- 1 runner runner  23M Dec 30 09:11 boot.img
+-rw-r--r-- 1 runner runner 1.2K Dec 30 09:09 deviceinfo.txt
+-rw-r--r-- 1 runner runner 2.2G Dec 30 09:11 xiaomi-clover.img
+--- made
+total 1.5G
+-rw-r--r-- 1 root   root    23M Dec 30 09:11 boot.img
+drwxr-xr-x 2 runner runner 4.0K Dec 30 09:11 dtbs
+-rw-r--r-- 1 root   root    11M Dec 30 09:11 initramfs
+-rwxr-xr-x 1 root   root    13M Nov 18 23:33 vmlinuz
+-rwxr-xr-x 1 root   root    13M Nov 18 23:33 vmlinuz.efi
+-rw-r--r-- 1 root   12345  2.2G Dec 30 09:11 xiaomi-clover.img
+--- errors
+535-(127/646) Installing swclock-offset (0.3.0-r0)
+536-(128/646) Installing swclock-offset-openrc (0.3.0-r0)
+537-  Executing swclock-offset-openrc-0.3.0-r0.post-install
+538:  * Error: swap is the name of a real and virtual service.
+539-(129/646) Installing soc-qcom-sdm660 (5-r1)
+--- end
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/pmos@local-6b34ca6b.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/build.postmarketos.org.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.67f1764b.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.7dd86a2d.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.ce92e58f.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:30] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.90c97a0e.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:30] (native) % sed -i /\/mnt\/pmbootstrap\/packages/d /mnt/install/etc/apk/repositories[0m
+[09:11:30] % sudo umount /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/boot[0m
+[09:11:31] % sudo umount /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install[0m
+[09:11:32] % sudo losetup --json --list[0m
+{
+   "loopdevices": [
+      {
+         "name": "/dev/loop0",
+         "sizelimit": 0,
+         "offset": 0,
+         "autoclear": false,
+         "ro": false,
+         "back-file": "/home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/xiaomi-clover.img",
+         "dio": false,
+         "log-sec": 512
+      }
+   ]
+}
+[09:11:32] % sudo kpartx -d /dev/loop0[0m
+[09:11:32] % sudo losetup -d /dev/loop0[0m
+[09:11:32] % sudo rm /home/runner/.local/var/pmbootstrap/chroot_native/in-pmbootstrap[0m
+[09:11:32] [0m
+[09:11:32] [92m*** FLASHING INFORMATION ***[0m
+[09:11:32] Run the following to flash your installation to the target device:[0m
+[09:11:32] * pmbootstrap flasher flash_rootfs[0m
+[09:11:32]   Flashes the generated rootfs image to your device:[0m
+[09:11:32]   /home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/xiaomi-clover.img[0m
+[09:11:32]   ([94mNOTE:[0m This file has a partition table, which contains /boot and / subpartitions. That way we don't need to change the partition layout on your device.)[0m
+[09:11:32] * pmbootstrap flasher flash_vbmeta[0m
+[09:11:32]   Flashes vbmeta image with verification disabled flag.[0m
+[09:11:32] * pmbootstrap flasher flash_kernel[0m
+[09:11:32]   Flashes the kernel + initramfs to your device:[0m
+[09:11:32]   /home/runner/.local/var/pmbootstrap/chroot_rootfs_xiaomi-clover/boot[0m
+[09:11:32]   ([94mNOTE:[0m fastboot also supports booting the kernel/initramfs directly without flashing. Use 'pmbootstrap flasher boot' to do that.)[0m
+[09:11:32] * If the above steps do not work, you can also create symlinks to the generated files with 'pmbootstrap export' and flash outside of pmbootstrap.[0m
+[09:11:32] [0m
+[09:11:32] [92m*** SSH DAEMON INFORMATION ***[0m
+[09:11:32] SSH daemon is disabled (--no-sshd).[0m
+[09:11:32] [0m
+[09:11:32] [92m*** FIREWALL INFORMATION ***[0m
+[09:11:32] Firewall is enabled, but will not work (no support in kernel config for nftables).[0m
+[09:11:32] If/when the kernel supports it in the future, it will work automatically.[0m
+[09:11:32] For more information: https://nura.eco/firewall[0m
+[09:11:32] [0m
+[09:11:32] [94mNOTE:[0m chroot is still active (use 'pmbootstrap shutdown' as necessary)[0m
+[09:11:32] [92mDONE![0m[0m
+tail: cannot open '/home/runner/.local/var/pmbootstrap/log.txt' for reading: No such file or directory
