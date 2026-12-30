@@ -1,0 +1,75 @@
+result: success
+total 919M
+-rw-r--r-- 1 runner runner 1.6G Dec 30 09:11 amazon-ford.img
+-rw-r--r-- 1 runner runner  13M Dec 30 09:11 boot.img
+-rw-r--r-- 1 runner runner  823 Dec 30 09:09 deviceinfo.txt
+--- made
+total 980M
+-rw-r--r-- 1 root   12345  1.6G Dec 30 09:11 amazon-ford.img
+-rw-r--r-- 1 root   root    13M Dec 30 09:11 boot.img
+drwxr-xr-x 2 runner runner 4.0K Dec 30 09:11 dtbs
+-rw-r--r-- 1 root   root   7.7M Dec 30 09:11 initramfs
+-rwxr-xr-x 1 root   root   4.8M Oct  5 04:10 vmlinuz
+--- errors
+--- end
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/pmos@local-6b34ca40.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/build.postmarketos.org.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_armv7/APKINDEX.67f1764b.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_armv7/APKINDEX.7dd86a2d.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_armv7/APKINDEX.ce92e58f.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:07] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_armv7/APKINDEX.90c97a0e.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:11:07] (native) % sed -i /\/mnt\/pmbootstrap\/packages/d /mnt/install/etc/apk/repositories[0m
+[09:11:07] % sudo umount /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/boot[0m
+[09:11:08] % sudo umount /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install[0m
+[09:11:09] % sudo losetup --json --list[0m
+{
+   "loopdevices": [
+      {
+         "name": "/dev/loop0",
+         "sizelimit": 0,
+         "offset": 0,
+         "autoclear": false,
+         "ro": false,
+         "back-file": "/home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/amazon-ford.img",
+         "dio": false,
+         "log-sec": 512
+      }
+   ]
+}
+[09:11:09] % sudo kpartx -d /dev/loop0[0m
+[09:11:09] % sudo losetup -d /dev/loop0[0m
+[09:11:09] % sudo rm /home/runner/.local/var/pmbootstrap/chroot_native/in-pmbootstrap[0m
+[09:11:09] [0m
+[09:11:09] [92m*** FLASHING INFORMATION ***[0m
+[09:11:09] Run the following to flash your installation to the target device:[0m
+[09:11:09] * pmbootstrap flasher flash_rootfs[0m
+[09:11:09]   Flashes the generated rootfs image to your device:[0m
+[09:11:09]   /home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/amazon-ford.img[0m
+[09:11:09]   ([94mNOTE:[0m This file has a partition table, which contains /boot and / subpartitions. That way we don't need to change the partition layout on your device.)[0m
+[09:11:09] * pmbootstrap flasher flash_kernel[0m
+[09:11:09]   Flashes the kernel + initramfs to your device:[0m
+[09:11:09]   /home/runner/.local/var/pmbootstrap/chroot_rootfs_amazon-ford/boot[0m
+[09:11:09]   ([94mNOTE:[0m fastboot also supports booting the kernel/initramfs directly without flashing. Use 'pmbootstrap flasher boot' to do that.)[0m
+[09:11:09] * If the above steps do not work, you can also create symlinks to the generated files with 'pmbootstrap export' and flash outside of pmbootstrap.[0m
+[09:11:09] [0m
+[09:11:09] [92m*** SSH DAEMON INFORMATION ***[0m
+[09:11:09] SSH daemon is disabled (--no-sshd).[0m
+[09:11:09] [0m
+[09:11:09] [92m*** FIREWALL INFORMATION ***[0m
+[09:11:09] Firewall is enabled, but may not work (couldn't determine if kernel supports nftables).[0m
+[09:11:09] For more information: https://nura.eco/firewall[0m
+[09:11:09] [0m
+[09:11:09] [94mNOTE:[0m chroot is still active (use 'pmbootstrap shutdown' as necessary)[0m
+[09:11:09] [92mDONE![0m[0m
+tail: cannot open '/home/runner/.local/var/pmbootstrap/log.txt' for reading: No such file or directory
