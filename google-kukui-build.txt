@@ -1,0 +1,79 @@
+result: success
+total 1.5G
+-rw-r--r-- 1 runner runner 1.3K Dec 30 09:09 deviceinfo.txt
+-rw-r--r-- 1 runner runner 2.3G Dec 30 09:13 google-kukui.img
+--- made
+total 1.6G
+drwxr-xr-x 2 runner runner 4.0K Dec 30 09:13 dtbs
+-rw-r--r-- 1 root   12345  2.3G Dec 30 09:12 google-kukui.img
+-rw-r--r-- 1 root   root    13M Dec 30 09:13 initramfs
+-rw-r--r-- 1 root   root    16M Dec  9 16:00 vmlinuz
+-rw-r--r-- 1 root   root    25M Dec 30 09:13 vmlinuz.kpart
+--- errors
+1352-[09:11:41] (native) % cgpt add -i 2 -t efi -b 73728 -s 1048576 -l pmOS_boot /dev/install[0m
+1353-[09:11:41] (native) % cgpt add -i 3 -t data -b 1122304 -s 3565535 -l pmOS_root /dev/install[0m
+1354-[09:11:41] (native) % partx -a /dev/install[0m
+1355:partx: /dev/install: error adding partitions 1-2
+1356-[09:11:41] (native) % partprobe /dev/install[0m
+--- end
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/build.postmarketos.org.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/config_apk_keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/etc/apk/keys[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.67f1764b.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.7dd86a2d.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.ce92e58f.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:12:49] % sudo cp /home/runner/.local/var/pmbootstrap/cache_apk_aarch64/APKINDEX.90c97a0e.tar.gz /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/var/cache/apk[0m
+[09:12:49] (native) % sed -i /\/mnt\/pmbootstrap\/packages/d /mnt/install/etc/apk/repositories[0m
+[09:12:49] (native) % dd if=/mnt/rootfs_google-kukui/boot/vmlinuz.kpart of=/dev/installp1[0m
+50096+0 records in
+50096+0 records out
+25649152 bytes (24.5MB) copied, 0.181176 seconds, 135.0MB/s
+[09:12:50] % sudo umount /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install/boot[0m
+[09:12:50] % sudo umount /home/runner/.local/var/pmbootstrap/chroot_native/mnt/install[0m
+[09:12:51] % sudo losetup --json --list[0m
+{
+   "loopdevices": [
+      {
+         "name": "/dev/loop0",
+         "sizelimit": 0,
+         "offset": 0,
+         "autoclear": false,
+         "ro": false,
+         "back-file": "/home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/google-kukui.img",
+         "dio": false,
+         "log-sec": 512
+      }
+   ]
+}
+[09:12:51] % sudo kpartx -d /dev/loop0[0m
+[09:12:51] % sudo losetup -d /dev/loop0[0m
+[09:12:51] % sudo rm /home/runner/.local/var/pmbootstrap/chroot_native/in-pmbootstrap[0m
+[09:12:51] [0m
+[09:12:51] [92m*** FLASHING INFORMATION ***[0m
+[09:12:51] Refer to the installation instructions of your device, or the generic install instructions in the wiki.[0m
+[09:12:51] https://wiki.nura.eco/wiki/Installation_guide#pmbootstrap_flash[0m
+[09:12:51] [0m
+[09:12:51] [92m*** SSH DAEMON INFORMATION ***[0m
+[09:12:51] SSH daemon is disabled (--no-sshd).[0m
+[09:12:51] [0m
+[09:12:51] [92m*** FIREWALL INFORMATION ***[0m
+[09:12:51] Firewall is enabled, but may not work (couldn't determine if kernel supports nftables).[0m
+[09:12:51] For more information: https://nura.eco/firewall[0m
+[09:12:51] [0m
+[09:12:51] [94mNOTE:[0m chroot is still active (use 'pmbootstrap shutdown' as necessary)[0m
+[09:12:51] [92mDONE![0m[0m
+tail: cannot open '/home/runner/.local/var/pmbootstrap/log.txt' for reading: No such file or directory
