@@ -1,0 +1,7 @@
+TEST secure connection to GitHub: 200
+TEST started with ('4.1', True)
+TEST offered {'version': '99.1', 'sha256': '914c0b73f3d8f9bb6383dfe87e7895868a80c6563c6e0249122d6a92eaa90363', 'needs': 1, 'url': 'http://10.0.2.2:9000/floatos-99.1.tar.gz', 'notes': ['Only a test'], 'newer': True, 'full': False, 'bad': False}
+TEST install {'version': '99.1'}
+TEST after the update ('99.1', True)
+TEST the new page showed up: True
+TEST end
