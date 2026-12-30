@@ -1,0 +1,78 @@
+result: success
+total 1.6G
+-rw-r--r-- 1 runner runner  766 Dec 30 09:12 deviceinfo.txt
+-rw-r--r-- 1 runner runner 1.6G Dec 30 09:14 xiaomi-pipa.img
+--- made
+total 1.7G
+drwxr-xr-x 2 runner runner 4.0K Dec 30 09:14 dtbs
+-rw-r--r-- 1 root   root    11M Dec 30 09:14 initramfs
+-rwxr-xr-x 1 root   root    16M Oct  4 18:35 vmlinuz
+-rw-r--r-- 1 12345  12345  1.6G Dec 30 09:14 xiaomi-pipa.img
+--- errors
+575-(150/660) Installing swclock-offset (0.3.0-r0)
+576-(151/660) Installing swclock-offset-openrc (0.3.0-r0)
+577-  Executing swclock-offset-openrc-0.3.0-r0.post-install
+578:  * Error: swap is the name of a real and virtual service.
+579-(152/660) Installing qrtr-libs (1.2-r1)
+--- end
+         "log-sec": 4096
+      }
+   ]
+}
+[09:14:31] % sudo kpartx -d /dev/loop0[0m
+[09:14:31] % sudo losetup -d /dev/loop0[0m
+[09:14:31] % sudo rm /home/runner/.local/var/pmbootstrap/chroot_native/in-pmbootstrap[0m
+[09:14:31] (native) make sparse rootfs[0m
+[09:14:31] Attempting to build: android-tools-img2simg[0m
+[09:14:31] libssl3: picked provider(s) with highest priority 100: libssl3[0m
+[09:14:31] libcrypto3: picked provider(s) with highest priority 100: libcrypto3[0m
+[09:14:31] (native) install android-tools-img2simg[0m
+[09:14:31] % sudo mkdir -p /home/runner/.local/var/pmbootstrap/tmp[0m
+[09:14:31] % sudo rm -f /home/runner/.local/var/pmbootstrap/tmp/apk_progress_fifo[0m
+[09:14:31] % sudo mkfifo /home/runner/.local/var/pmbootstrap/tmp/apk_progress_fifo[0m
+[09:14:31] % sudo cat /home/runner/.local/var/pmbootstrap/tmp/apk_progress_fifo[0m
+[09:14:31] % sudo sh -c exec 3>/home/runner/.local/var/pmbootstrap/tmp/apk_progress_fifo; /home/runner/.local/var/pmbootstrap/apk.static --progress-fd 3 --no-progress --root /home/runner/.local/var/pmbootstrap/chroot_native --arch x86_64 --cache-dir /home/runner/.local/var/pmbootstrap/cache_apk_x86_64 --repository /home/runner/.local/var/pmbootstrap/packages/edge add --no-interactive --force-overwrite android-tools-img2simg ;[0m
+[09:14:31] New background process: pid=10133, output=background[0m
+WARNING: opening /home/runner/.local/var/pmbootstrap/packages/edge/x86_64/APKINDEX.tar.gz: No such file or directory
+( 1/14) Installing libexpat (2.11.0-r0)
+( 2/14) Installing libbz2 (1.0.8-r6)
+( 3/14) Installing libffi (3.8.3-r0)
+( 4/14) Installing xz-libs (5.8.5-r0)
+( 5/14) Installing libgcc (16.2.0-r2)
+( 6/14) Installing libstdc++ (16.2.0-r2)
+( 7/14) Installing mpdecimal (4.0.1-r1)
+( 8/14) Installing libpanelw (6.6_p20261212-r0)
+( 9/14) Installing sqlite-libs (3.55.0-r1)
+(10/14) Installing python3 (3.15.3-r0)
+(11/14) Installing python3-pycache-pyc0 (3.15.3-r0)
+(12/14) Installing pyc (3.15.3-r0)
+(13/14) Installing python3-pyc (3.15.3-r0)
+(14/14) Installing android-tools-img2simg (37.0.1-r0)
+Executing busybox-1.38.0-r13.trigger
+OK: 66.5 MiB in 76 packages
+[09:14:32] (native) % cd /home/pmos/rootfs; busybox su pmos -c HOME=/home/pmos img2simg xiaomi-pipa.img xiaomi-pipa-sparse.img ;[0m
+[09:14:34] (native) % cd /home/pmos/rootfs; busybox su pmos -c HOME=/home/pmos mv -f xiaomi-pipa-sparse.img xiaomi-pipa.img ;[0m
+[09:14:38] [0m
+[09:14:38] [92m*** FLASHING INFORMATION ***[0m
+[09:14:38] Run the following to flash your installation to the target device:[0m
+[09:14:38] * pmbootstrap flasher flash_rootfs[0m
+[09:14:38]   Flashes the generated rootfs image to your device:[0m
+[09:14:38]   /home/runner/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/xiaomi-pipa.img[0m
+[09:14:38]   ([94mNOTE:[0m This file has a partition table, which contains /boot and / subpartitions. That way we don't need to change the partition layout on your device.)[0m
+[09:14:38] * pmbootstrap flasher flash_kernel[0m
+[09:14:38]   Flashes the kernel + initramfs to your device:[0m
+[09:14:38]   /home/runner/.local/var/pmbootstrap/chroot_rootfs_xiaomi-pipa/boot[0m
+[09:14:38]   ([94mNOTE:[0m fastboot also supports booting the kernel/initramfs directly without flashing. Use 'pmbootstrap flasher boot' to do that.)[0m
+[09:14:38] * If the above steps do not work, you can also create symlinks to the generated files with 'pmbootstrap export' and flash outside of pmbootstrap.[0m
+[09:14:38] [0m
+[09:14:38] [92m*** SSH DAEMON INFORMATION ***[0m
+[09:14:38] SSH daemon is disabled (--no-sshd).[0m
+[09:14:38] [0m
+[09:14:38] [92m*** FIREWALL INFORMATION ***[0m
+[09:14:38] Firewall is enabled, but will not work (no support in kernel config for nftables).[0m
+[09:14:38] If/when the kernel supports it in the future, it will work automatically.[0m
+[09:14:38] For more information: https://nura.eco/firewall[0m
+[09:14:38] [0m
+[09:14:38] [94mNOTE:[0m chroot is still active (use 'pmbootstrap shutdown' as necessary)[0m
+[09:14:38] [92mDONE![0m[0m
+tail: cannot open '/home/runner/.local/var/pmbootstrap/log.txt' for reading: No such file or directory
