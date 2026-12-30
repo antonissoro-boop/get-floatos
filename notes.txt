@@ -1,0 +1,255 @@
+=== NOTES after 75 s
+ 11:07:02 up 1 min,  1 user,  load average: 0,41, 0,12, 0,04
+               total        used        free      shared  buff/cache   available
+Mem:            1971         660         381          35        1104        1310
+Swap:           1182           0        1182
+--- log
+FloatOS runs from /opt/floatos
+--- programs
+    PID ELAPSED %CPU   RSS COMMAND
+      1      88  0.5 14276 /sbin/init components persistence
+    564      80  0.0 10292 /usr/lib/systemd/systemd-journald
+    612      80  0.0  8424 /usr/lib/systemd/systemd-timesyncd
+    618      80  0.0 10104 /usr/lib/systemd/systemd-udevd
+   1452      75  0.0  3004 /usr/sbin/cron -f
+   1453      75  0.0  4944 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1455      75  0.0  3688 /bin/bash /opt/notes.sh 75
+   1456      75  0.0  9260 /usr/lib/systemd/systemd-logind
+   1473      75  0.1 19776 /usr/sbin/NetworkManager --no-daemon
+   1474      75  0.0  6996 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev -x/etc/wpa_supplicant/
+   1492      74  0.0  4328 login -- float
+   1501      74  0.0 12356 /usr/lib/systemd/systemd --user
+   1504      74  0.0  3564 (sd-pam)
+   1511      74  0.0  3676 /usr/bin/mpris-proxy
+   1512      74  0.4 12832 /usr/bin/pulseaudio --daemonize=no --log-target=journal
+   1513      74  0.0  4048 -bash
+   1514      74  0.0  4232 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1519      74  0.0  1832 /bin/sh /usr/bin/startx
+   1534      74  0.0  2532 xinit /etc/X11/xinit/xinitrc -- /etc/X11/xinit/xserverrc :0 vt1 -keeptty -auth /tmp/serverauth.gzUiaEx29k
+   1535      74  0.5 114072 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.gzUiaEx29k
+   1536      74  0.0  3396 /usr/libexec/rtkit-daemon
+   1539      74  0.0  8440 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+   1563      74  0.0  1944 /bin/sh /opt/floatos/start.sh
+   1599      73  0.5 19408 openbox
+   1609      73  0.5 33884 python3 /opt/floatos/server.py
+   1614      73  2.7 279748 /usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --disable-dev-shm-usage --enable-remote-extensions --
+   1629      73  0.0  4712 /usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/float/.config/chromium/Crash Reports --annotation=c
+   1631      73  0.0  4108 /usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/float/.config/chromium/Crash Reports --annotation=channel=built on Debian G
+   1635      73  0.0 70216 /usr/lib/chromium/chromium --type=zygote --no-zygote-sandbox --force-device-scale-factor=1 --crashpad-handler-pid=1629 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-
+   1636      73  0.0 70232 /usr/lib/chromium/chromium --type=zygote --force-device-scale-factor=1 --crashpad-handler-pid=1629 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable
+   1638      72  0.0 19420 /usr/lib/chromium/chromium --type=zygote --force-device-scale-factor=1 --crashpad-handler-pid=1629 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable
+   1657      72  0.3 160484 /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --enable-gpu-rasterization --ozone-platform=x11 --crashpad-handler-pid=1629 --enable-crash-reporter=,buil
+   1661      72  0.7 103764 /usr/lib/chromium/chromium --type=utility --utility-sub-type=network.mojom.NetworkService --lang=el --service-sandbox-type=none --disable-dev-shm-usage --crashpad-handler-pid=1629 --enable-crash-reporte
+   1688      72  0.0 44872 /usr/lib/chromium/chromium --type=utility --utility-sub-type=storage.mojom.StorageService --lang=el --service-sandbox-type=utility --disable-dev-shm-usage --crashpad-handler-pid=1629 --enable-crash-repor
+   1715      72  0.1 122404 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=1629 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable --disable-dev-shm-usage --force-
+   1716      72  1.3 227376 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=1629 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable --disable-dev-shm-usage --force-
+   1933      23  0.7 81784 /usr/lib/chromium/chromium --type=utility --utility-sub-type=audio.mojom.AudioService --lang=el --service-sandbox-type=none --disable-dev-shm-usage --crashpad-handler-pid=1629 --enable-crash-reporter=,bu
+   2105       8  6.1 155284 /usr/lib/chromium/chromium --type=renderer --top-chrome-webui --crashpad-handler-pid=1629 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable --disable-dev
+   2113       8  0.1 72736 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=1629 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable --disable-dev-shm-usage --force-d
+   2265       3  0.0  4380 bluetoothctl show
+   2301       0  0.0  1984 cut -c1-230
+   2302       0  0.0  2360 tail -n 60
+--- windows
+0x00600002  0 1    1    1280 800  localhost.Chromium    floatos FloatOS
+0x0060000c  0 0    0    1280 746  chromium.Chromium     floatos Example Domain - Chromium
+
+xwininfo: Window id: 0x232 (the root window) (has no name)
+
+  Root window id: 0x232 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     17 children:
+     0x800002 "chromium": ("chromium" "Chromium")  200x200+0+0  +0+0
+        1 child:
+        0x800003 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x600005 (has no name): ()  1x1+0+0  +0+0
+     0x800001 "chromium": ("chromium" "Chromium")  10x10+10+10  +10+10
+     0x600000 "Chromium clipboard": ()  10x10+-100+-100  +-100+-100
+     0x40011f "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+     0x400171 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x400172 (has no name): ()  1x1+0+0  +1+1
+     0x40016f (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x400170 (has no name): ()  1x1+0+0  +1+1
+     0x40016c (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x40016d (has no name): ()  1x1+0+0  +1+1
+     0x400168 (has no name): ("OPENBOX_FOCUS_CYCLE_POPUP" "OPENBOX_FOCUS_CYCLE_POPUP")  1x1+0+0  +0+0
+        3 children:
+        0x40016b (has no name): ()  1x1+0+0  +1+1
+        0x40016a (has no name): ()  1x1+0+0  +1+1
+        0x400169 (has no name): ()  1x1+0+0  +1+1
+     0x400165 (has no name): ()  1x1+0+0  +0+0
+        2 children:
+        0x400167 (has no name): ()  1x1+0+0  +1+1
+        0x400166 (has no name): ()  1x1+0+0  +1+1
+     0x400164 (has no name): ()  1x1+0+0  +0+0
+     0x400163 (has no name): ()  1x1+0+0  +0+0
+     0x400162 (has no name): ()  1x1+0+0  +0+0
+     0x400161 (has no name): ()  1x1+0+0  +0+0
+     0x40016e (has no name): ()  1x1+0+0  +0+0
+     0x4001c0 (has no name): ()  1280x746+0+0  +0+0
+        56 children:
+        0x60000c "Example Domain - Chromium": ("chromium" "Chromium")  1280x746+0+0  +0+0
+        0x40020c (has no name): ()  1x1+0+0  +0+0
+Screen 0: minimum 320 x 200, current 1280 x 800, maximum 8192 x 8192
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+   1280x800      74.99*+
+   1920x1080     60.00    50.00  
+   1600x1200     60.00  
+   1680x1050     59.95  
+   1400x1050     59.98  
+   1280x1024     60.02  
+   1440x900      59.89  
+   1280x960      60.00  
+   1360x768      60.02  
+   1280x768      59.87  
+   1024x768      60.00  
+   800x600       60.32  
+   640x480       60.00    59.94  
+--- page
+b'{"kind": "usb", "downloads": "/home/float/Downloads", "volume": 100, "touch": false, "browser": "Chromium", "ver": "4.1", "kept": true, "wins": [], "idle": 0, "playing": false, "wifi": "cable", "battery": null, "wifiOn": null, "btOn": null}'
+--- faults
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+Δεκ 30 11:05:41 localhost.localdomain kernel: RETBleed: WARNING: Spectre v2 mitigation leaves CPU vulnerable to RETBleed attacks, data leaks possible!
+Δεκ 30 11:05:41 localhost.localdomain kernel: acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+Δεκ 30 11:05:43 floatos adduser[1222]: The group `powerdev' does not exist.
+Δεκ 30 11:05:43 floatos adduser[1224]: The group `scanner' does not exist.
+Δεκ 30 11:05:43 floatos adduser[1233]: The group `debian-tor' does not exist.
+Δεκ 30 11:05:48 floatos pulseaudio[1512]: Failed to open cookie file '/home/float/.config/pulse/cookie': Δεν υπάρχει τέτοιο αρχείο ή κατάλογος
+Δεκ 30 11:05:48 floatos pulseaudio[1512]: Failed to load authentication key '/home/float/.config/pulse/cookie': Δεν υπάρχει τέτοιο αρχείο ή κατάλογος
+Δεκ 30 11:05:48 floatos pulseaudio[1512]: Failed to open cookie file '/home/float/.pulse-cookie': Δεν υπάρχει τέτοιο αρχείο ή κατάλογος
+Δεκ 30 11:05:48 floatos pulseaudio[1512]: Failed to load authentication key '/home/float/.pulse-cookie': Δεν υπάρχει τέτοιο αρχείο ή κατάλογος
+Δεκ 30 11:05:48 floatos pulseaudio[1603]: Daemon already running.
+Δεκ 30 11:06:13 floatos pulseaudio[1512]: GetManagedObjects() failed: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+TEST secure connection to GitHub: 200
+TEST started with ('4.1', True)
+TEST offered {'version': '99.1', 'sha256': '36ba97270d7f4674afca34c15961bd4b0f98c6e924da7a24382719a6f6266f75', 'needs': 1, 'url': 'http://10.0.2.2:9000/floatos-99.1.tar.gz', 'notes': ['Only a test'], 'newer': True, 'full': False, 'bad': False}
+TEST install {'version': '99.1'}
+TEST after the update ('99.1', True)
+TEST the new page showed up: True
+TEST end
+=== END
+=== NOTES after 75 s
+ 11:09:22 up 1 min,  1 user,  load average: 0,17, 0,09, 0,03
+               total        used        free      shared  buff/cache   available
+Mem:            1971         586         730          21         811        1385
+Swap:           1182           0        1182
+--- log
+FloatOS runs from /home/float/.local/share/floatos/99.1
+--- programs
+    PID ELAPSED %CPU   RSS COMMAND
+      1      84  0.5 14304 /sbin/init components persistence
+    562      76  0.0 10328 /usr/lib/systemd/systemd-journald
+    605      76  0.0  8120 /usr/lib/systemd/systemd-timesyncd
+    618      76  0.0 10204 /usr/lib/systemd/systemd-udevd
+    985      75  0.0  2832 /usr/sbin/cron -f
+    986      75  0.0  5032 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    989      75  0.0  3728 /bin/bash /opt/notes.sh 75
+    991      75  0.0  9092 /usr/lib/systemd/systemd-logind
+   1050      75  0.1 19912 /usr/sbin/NetworkManager --no-daemon
+   1057      75  0.0  7132 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev -x/etc/wpa_supplicant/
+   1199      74  0.0  4292 login -- float
+   1209      74  0.0 12576 /usr/lib/systemd/systemd --user
+   1211      74  0.0  3704 (sd-pam)
+   1218      74  0.0  3696 /usr/bin/mpris-proxy
+   1219      74  0.0 12408 /usr/bin/pulseaudio --daemonize=no --log-target=journal
+   1220      74  0.0  4156 -bash
+   1224      74  0.0  4380 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1226      74  0.0  1912 /bin/sh /usr/bin/startx
+   1241      74  0.0  2540 xinit /etc/X11/xinit/xinitrc -- /etc/X11/xinit/xserverrc :0 vt1 -keeptty -auth /tmp/serverauth.C9Plte0XLM
+   1242      74  0.4 99776 /usr/lib/xorg/Xorg -nolisten tcp :0 vt1 -keeptty -auth /tmp/serverauth.C9Plte0XLM
+   1243      74  0.0  3340 /usr/libexec/rtkit-daemon
+   1246      74  0.0  8596 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+   1269      73  0.0  1852 /bin/sh /opt/floatos/start.sh
+   1304      73  0.0 18196 openbox
+   1313      73  0.3 33820 python3 /home/float/.local/share/floatos/99.1/server.py
+   1319      73  1.4 264204 /usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --disable-dev-shm-usage --enable-remote-extensions --
+   1335      73  0.0  4708 /usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/float/.config/chromium/Crash Reports --annotation=c
+   1337      73  0.0  4288 /usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/float/.config/chromium/Crash Reports --annotation=channel=built on Debian G
+   1341      73  0.0 72616 /usr/lib/chromium/chromium --type=zygote --no-zygote-sandbox --force-device-scale-factor=1 --crashpad-handler-pid=1335 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-
+   1342      73  0.0 72696 /usr/lib/chromium/chromium --type=zygote --force-device-scale-factor=1 --crashpad-handler-pid=1335 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable
+   1344      73  0.0 21320 /usr/lib/chromium/chromium --type=zygote --force-device-scale-factor=1 --crashpad-handler-pid=1335 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable
+   1362      72  0.1 149900 /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --enable-gpu-rasterization --ozone-platform=x11 --crashpad-handler-pid=1335 --enable-crash-reporter=,buil
+   1367      72  0.1 101592 /usr/lib/chromium/chromium --type=utility --utility-sub-type=network.mojom.NetworkService --lang=el --service-sandbox-type=none --disable-dev-shm-usage --crashpad-handler-pid=1335 --enable-crash-reporte
+   1393      72  0.0 47340 /usr/lib/chromium/chromium --type=utility --utility-sub-type=storage.mojom.StorageService --lang=el --service-sandbox-type=utility --disable-dev-shm-usage --crashpad-handler-pid=1335 --enable-crash-repor
+   1421      72  0.0 73364 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=1335 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable --disable-dev-shm-usage --force-d
+   1422      72  0.8 220092 /usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=1335 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fork=enable --disable-dev-shm-usage --force-
+   1685       3  0.0  4320 bluetoothctl show
+   1699       0  0.0  1992 cut -c1-230
+   1700       0  0.0  2232 tail -n 60
+--- windows
+0x00600002  0 1    1    1280 800  localhost.Chromium    floatos FloatOS
+
+xwininfo: Window id: 0x232 (the root window) (has no name)
+
+  Root window id: 0x232 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     15 children:
+     0x600005 (has no name): ()  1x1+0+0  +0+0
+     0x800001 "chromium": ("chromium" "Chromium")  10x10+10+10  +10+10
+     0x600000 "Chromium clipboard": ()  10x10+-100+-100  +-100+-100
+     0x40011f "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+     0x400171 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x400172 (has no name): ()  1x1+0+0  +1+1
+     0x40016f (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x400170 (has no name): ()  1x1+0+0  +1+1
+     0x40016c (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x40016d (has no name): ()  1x1+0+0  +1+1
+     0x400168 (has no name): ("OPENBOX_FOCUS_CYCLE_POPUP" "OPENBOX_FOCUS_CYCLE_POPUP")  1x1+0+0  +0+0
+        3 children:
+        0x40016b (has no name): ()  1x1+0+0  +1+1
+        0x40016a (has no name): ()  1x1+0+0  +1+1
+        0x400169 (has no name): ()  1x1+0+0  +1+1
+     0x400165 (has no name): ()  1x1+0+0  +0+0
+        2 children:
+        0x400167 (has no name): ()  1x1+0+0  +1+1
+        0x400166 (has no name): ()  1x1+0+0  +1+1
+     0x400164 (has no name): ()  1x1+0+0  +0+0
+     0x400163 (has no name): ()  1x1+0+0  +0+0
+     0x400162 (has no name): ()  1x1+0+0  +0+0
+     0x400161 (has no name): ()  1x1+0+0  +0+0
+     0x400173 (has no name): ()  1282x802+-1+-1  +-1+-1
+        56 children:
+        0x600002 "FloatOS": ("localhost" "Chromium")  1280x800+1+1  +0+0
+        0x4001bf (has no name): ()  1x1+0+0  +-1+-1
+        0x4001be (has no name): ()  1x1+0+0  +-1+-1
+        0x4001bd (has no name): ()  1x1+0+0  +-1+-1
+        0x4001bc (has no name): ()  1x1+0+0  +-1+-1
+        0x4001bb (has no name): ()  1x1+0+0  +-1+-1
+Screen 0: minimum 320 x 200, current 1280 x 800, maximum 8192 x 8192
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+   1280x800      74.99*+
+   1920x1080     60.00    50.00  
+   1600x1200     60.00  
+   1680x1050     59.95  
+   1400x1050     59.98  
+   1280x1024     60.02  
+   1440x900      59.89  
+   1280x960      60.00  
+   1360x768      60.02  
+   1280x768      59.87  
+   1024x768      60.00  
+   800x600       60.32  
+   640x480       60.00    59.94  
+--- page
+b'{"kind": "usb", "downloads": "/home/float/Downloads", "volume": 100, "touch": false, "browser": "Chromium", "ver": "99.1", "kept": true, "wins": [], "idle": 0, "playing": false, "wifi": "cable", "battery": null, "wifiOn": null, "btOn": null}'
+--- faults
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+Δεκ 30 11:06:45 floatos kernel: RETBleed: WARNING: Spectre v2 mitigation leaves CPU vulnerable to RETBleed attacks, data leaks possible!
+Δεκ 30 11:06:45 floatos kernel: acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+Δεκ 30 11:06:45 floatos systemd-journald[562]: File /var/log/journal/f9042f5028cf4b68b922f73fac2c9e4d/system.journal corrupted or uncleanly shut down, renaming and replacing.
+Δεκ 30 11:06:47 floatos systemd-journald[562]: File /var/log/journal/f9042f5028cf4b68b922f73fac2c9e4d/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.
+Δεκ 30 11:06:48 floatos pulseaudio[1308]: Daemon already running.
+Δεκ 30 11:07:12 floatos pulseaudio[1219]: GetManagedObjects() failed: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+TEST secure connection to GitHub: 200
+TEST started with ('99.1', True)
+TEST end
+=== END
